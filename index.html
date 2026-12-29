@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <!-- Configuration de l'application -->
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#101426">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DESIGNPRO">
+
+<link
+  rel="apple-touch-icon"
+  href="./icons/icon-192.png"
+>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESIGNPRO - Studio de création</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./service-worker.js")
+        .then(() => {
+          console.log("DESIGNPRO est prêt !");
+        })
+        .catch((error) => {
+          console.error("Erreur PWA :", error);
+        });
+    });
+  }
+</script>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">D</div>
+      <div>
+        <h2>DESIGNPRO</h2>
+        <small>Creative Studio</small>
+      </div>
+    </div>
+
+    <p class="menu-label">MENU PRINCIPAL</p>
+    <nav>
+      <a href="#" class="nav-link active" data-page="accueil">⌂ Accueil</a>
+      <a href="#" class="nav-link" data-page="studio">✎ Studio de création</a>
+      <a href="#" class="nav-link" data-page="ai">✦ DESIGNPRO AI</a>
+      <a href="#" class="nav-link" data-page="modeles">▦ Modèles</a>
+      <a href="#" class="nav-link" data-page="creations">▣ Mes créations</a>
+      <a href="#" class="nav-link" data-page="galerie">▧ Galerie</a>
+      <a href="#" class="nav-link" data-page="importation">⇧ Importation d'images</a>
+      <a href="#" class="nav-link" data-page="logos">◇ Création de logos</a>
+      <a href="#" class="nav-link" data-page="flyers">▤ Création de flyers</a>
+     <a href="#" class="nav-link" data-page="studio">▧ Création d'affiches</a>
+      <a href="#" class="nav-link" data-page="reseaux">◎ Réseaux sociaux</a>
+      <a href="#" class="nav-link" data-page="telechargements">↓ Téléchargements</a>
+      <a href="#" class="nav-link" data-page="tutoriels">▶ Tutoriels</a>
+      <a href="#" class="nav-link" data-page="aide">? Centre d'aide</a>
+      <a href="#" class="nav-link" data-page="compte">♙ Mon compte</a>
+      <a href="#" class="nav-link" data-page="parametres">⚙ Paramètres</a>
+      <a href="#" class="nav-link" data-page="notifications">♧ Notifications</a>
+      <a href="#" class="nav-link" data-page="contact">✉ Contact</a>
+      <a href="#" class="nav-link" data-page="apropos">ⓘ À propos</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button id="menuToggle" class="menu-toggle">☰</button>
+      <div>
+        <h1 id="pageTitle">Accueil</h1>
+        <p>Votre espace de création graphique</p>
+      </div>
+      <div class="topbar-right">DESIGNPRO</div>
+    </header>
+
+    <section class="page active-page" id="accueil">
+      <div class="welcome">
+        <span class="eyebrow">VOTRE CRÉATIVITÉ, SANS LIMITES</span>
+        <h2>Bienvenue sur DESIGNPRO</h2>
+        <p>Créez des affiches, des flyers et des visuels avec vos propres idées.</p>
+        <button class="primary-btn" data-open-studio>Ouvrir le studio de création</button>
+      </div>
+      <div class="home-cards">
+        <div class="home-card"><span>✎</span><h3>Studio de création</h3><p>Créez et modifiez vos affiches.</p></div>
+        <div class="home-card"><span>✦</span><h3>DESIGNPRO AI</h3><p>Espace réservé à l'assistant IA.</p></div>
+        <div class="home-card"><span>▦</span><h3>Modèles</h3><p>Préparez vos prochains designs.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="studio">
+      <div class="studio-heading">
+        <div>
+          <h2>Studio de création</h2>
+          <p>Composez votre affiche en ajoutant et modifiant des éléments.</p>
+        </div>
+        <button id="exportBtn" class="export-btn">↓ Exporter en PNG</button>
+      </div>
+
+      <div class="editor-layout">
+        <aside class="tools-panel">
+          <h3>Outils de création</h3>
+
+          <button class="tool-btn" id="addText">＋ Ajouter un texte</button>
+          <button class="tool-btn" id="addRect">▭ Rectangle</button>
+          <button class="tool-btn" id="addCircle">◯ Cercle</button>
+          <button class="tool-btn" id="addLine">／ Ligne</button>
+          <button class="tool-btn" id="addImage">▧ Importer une photo</button>
+          <input type="file" id="imageInput" accept="image/*" hidden>
+
+          <div class="panel-separator"></div>
+          <h3>Format de l'affiche</h3>
+          <label for="canvasFormat">Dimensions</label>
+          <select id="canvasFormat">
+            <option value="poster">Affiche portrait</option>
+            <option value="square">Carré</option>
+            <option value="landscape">Paysage</option>
+            <option value="story">Story / Statut</option>
+          </select>
+
+          <label for="backgroundColor">Arrière-plan</label>
+          <input type="color" id="backgroundColor" value="#ffffff">
+
+          <div class="panel-separator"></div>
+          <h3>Élément sélectionné</h3>
+
+          <div id="emptySelection" class="empty-selection">
+            Sélectionnez un élément sur l'affiche pour le modifier.
+          </div>
+
+          <div id="properties" hidden>
+            <label for="objectText">Texte</label>
+            <textarea id="objectText" rows="3"></textarea>
+
+            <label for="objectColor">Couleur</label>
+            <input type="color" id="objectColor" value="#222222">
+
+            <label for="objectSize">Taille</label>
+            <input type="number" id="objectSize" min="1" max="200" value="32">
+
+            <label for="objectFont">Police</label>
+            <select id="objectFont">
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Impact">Impact</option>
+              <option value="Courier New">Courier New</option>
+            </select>
+
+            <label for="objectWidth">Largeur</label>
+            <input type="number" id="objectWidth" min="5" max="2000">
+
+            <label for="objectHeight">Hauteur</label>
+            <input type="number" id="objectHeight" min="5" max="2000">
+
+            <button id="deleteObject" class="delete-btn">Supprimer l'élément</button>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <div class="canvas-toolbar">
+            <span>ZONE DE TRAVAIL</span>
+            <span>Choisissez un élément pour le modifier</span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="designCanvas" width="600" height="800"></canvas>
+          </div>
+          <div class="canvas-help">
+            Astuce : cliquez sur un élément pour le sélectionner, puis faites-le glisser.
+            Utilisez la poignée en bas à droite pour le redimensionner.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page placeholder-page" id="ai">
+      <h2>DESIGNPRO AI</h2>
+      <p>L'espace de l'assistant intelligent sera connecté dans une prochaine étape.</p>
+    </section>
+    <section class="page placeholder-page" id="modeles"><h2>Modèles</h2><p>Vos modèles de création apparaîtront ici.</p></section>
+    <section class="page placeholder-page" id="creations"><h2>Mes créations</h2><p>Vos créations enregistrées apparaîtront ici.</p></section>
+    <section class="page placeholder-page" id="galerie"><h2>Galerie</h2><p>Votre galerie de designs.</p></section>
+    <section class="page placeholder-page" id="importation"><h2>Importation d'images</h2><p>Utilisez le Studio pour importer vos photos.</p></section>
+    <section class="page placeholder-page" id="logos"><h2>Création de logos</h2><p>Utilisez le Studio pour composer votre logo.</p></section>
+    <section class="page placeholder-page" id="flyers"><h2>Création de flyers</h2><p>Créez vos flyers dans le Studio.</p></section>
+    <section class="page placeholder-page" id="affiches"><h2>Création d'affiches</h2><p>Créez vos affiches dans le Studio.</p></section>
+    <section class="page placeholder-page" id="reseaux"><h2>Réseaux sociaux</h2><p>Préparez vos visuels pour les réseaux sociaux.</p></section>
+    <section class="page placeholder-page" id="telechargements"><h2>Téléchargements</h2><p>Exportez vos affiches depuis le Studio.</p></section>
+    <section class="page placeholder-page" id="tutoriels"><h2>Tutoriels</h2><p>Les tutoriels seront ajoutés ici.</p></section>
+    <section class="page placeholder-page" id="aide"><h2>Centre d'aide</h2><p>Besoin d'aide ? Consultez les instructions du Studio.</p></section>
+    <section class="page placeholder-page" id="compte"><h2>Mon compte</h2><p>Espace compte à développer.</p></section>
+    <section class="page placeholder-page" id="parametres"><h2>Paramètres</h2><p>Paramètres de l'application.</p></section>
+    <section class="page placeholder-page" id="notifications"><h2>Notifications</h2><p>Vos notifications apparaîtront ici.</p></section>
+    <section class="page placeholder-page" id="contact"><h2>Contact</h2><p>Contactez l'équipe DESIGNPRO.</p></section>
+    <section class="page placeholder-page" id="apropos"><h2>À propos</h2><p>DESIGNPRO est votre espace de création graphique.</p></section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
